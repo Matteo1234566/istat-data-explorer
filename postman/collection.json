@@ -1,0 +1,726 @@
+{
+  "info": {
+    "name": "ISTAT SDMX REST API",
+    "description": "Complete ISTAT data warehouse API collection with metadata, data queries, and dataset discovery",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://esploradati.istat.it/SDMXWS/rest"
+    },
+    {
+      "key": "agencyId",
+      "value": "IT1"
+    },
+    {
+      "key": "dataflowId",
+      "value": "41_983"
+    },
+    {
+      "key": "version",
+      "value": "1.0"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Dataset Discovery",
+      "item": [
+        {
+          "name": "1.1 Get All Dataflows",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/dataflow/{{agencyId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["dataflow", "{{agencyId}}"]
+            },
+            "header": []
+          },
+          "description": "Retrieve all available datasets (dataflows) from ISTAT. Returns ~450 datasets with IDs and descriptions."
+        },
+        {
+          "name": "1.2 Get All Dataflows (JSON)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/dataflow/{{agencyId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["dataflow", "{{agencyId}}"]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "{{formatJsonStruct}}"
+              }
+            ]
+          },
+          "description": "Same as above but returns JSON format for easier parsing."
+        }
+      ]
+    },
+    {
+      "name": "2. Metadata",
+      "item": [
+        {
+          "name": "2.1 Get Dataflow Details",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/dataflow/{{agencyId}}/{{dataflowId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["dataflow", "{{agencyId}}", "{{dataflowId}}"]
+            }
+          },
+          "description": "Get details of a specific dataflow including structure reference (DSD ID)."
+        },
+        {
+          "name": "2.2 Get Data Structure (DSD)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/datastructure/{{agencyId}}/DCIS_INCIDMORFER_COM/",
+              "host": ["{{baseUrl}}"],
+              "path": ["datastructure", "{{agencyId}}", "DCIS_INCIDMORFER_COM", ""]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "{{formatJsonStruct}}"
+              }
+            ]
+          },
+          "description": "Get the Data Structure Definition showing all dimensions, their order, and codelist references."
+        },
+        {
+          "name": "2.3 Get Codelist (Frequency)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/codelist/{{agencyId}}/CL_FREQ",
+              "host": ["{{baseUrl}}"],
+              "path": ["codelist", "{{agencyId}}", "CL_FREQ"]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "{{formatJsonStruct}}"
+              }
+            ]
+          },
+          "description": "Get allowed values for frequency dimension (A=annual, M=monthly, Q=quarterly, D=daily)."
+        },
+        {
+          "name": "2.4 Get Codelist (Territory)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/codelist/{{agencyId}}/CL_ITTER107",
+              "host": ["{{baseUrl}}"],
+              "path": ["codelist", "{{agencyId}}", "CL_ITTER107"]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "{{formatJsonStruct}}"
+              }
+            ]
+          },
+          "description": "Get territory codes (regions, provinces, municipalities)."
+        },
+        {
+          "name": "2.5 Get Concept Scheme",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/conceptscheme/{{agencyId}}/CROSS_DOMAIN",
+              "host": ["{{baseUrl}}"],
+              "path": ["conceptscheme", "{{agencyId}}", "CROSS_DOMAIN"]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "{{formatJsonStruct}}"
+              }
+            ]
+          },
+          "description": "Get concepts/dimensions used across datasets."
+        }
+      ]
+    },
+    {
+      "name": "3. Availability Queries",
+      "item": [
+        {
+          "name": "3.1 Get All Available Values",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/availableconstraint/{{dataflowId}}/all/all?mode=available",
+              "host": ["{{baseUrl}}"],
+              "path": ["availableconstraint", "{{dataflowId}}", "all", "all"],
+              "query": [
+                {
+                  "key": "mode",
+                  "value": "available"
+                }
+              ]
+            }
+          },
+          "description": "Get all valid dimension values for a dataset. Use this to discover what codes exist."
+        },
+        {
+          "name": "3.2 Get Available Values for Dimension",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/availableconstraint/{{dataflowId}}/all/REF_AREA?mode=available",
+              "host": ["{{baseUrl}}"],
+              "path": ["availableconstraint", "{{dataflowId}}", "all", "REF_AREA"],
+              "query": [
+                {
+                  "key": "mode",
+                  "value": "available"
+                }
+              ]
+            }
+          },
+          "description": "Get available values for a specific dimension (e.g., REF_AREA for geographic codes)."
+        }
+      ]
+    },
+    {
+      "name": "4. Data Queries - Sampling",
+      "item": [
+        {
+          "name": "4.1 First N Observations (Test Query)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/data/{{dataflowId}}?firstNObservations=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["data", "{{dataflowId}}"],
+              "query": [
+                {
+                  "key": "firstNObservations",
+                  "value": "10"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/vnd.sdmx.data+csv;version=1.0.0"
+              }
+            ]
+          },
+          "description": "Fetch first 10 observations. ALWAYS use this before full downloads to verify query structure."
+        },
+        {
+          "name": "4.2 Last N Observations (Recent Data)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/data/{{dataflowId}}?lastNObservations=5",
+              "host": ["{{baseUrl}}"],
+              "path": ["data", "{{dataflowId}}"],
+              "query": [
+                {
+                  "key": "lastNObservations",
+                  "value": "5"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/vnd.sdmx.data+csv;version=1.0.0"
+              }
+            ]
+          },
+          "description": "Get 5 most recent observations. Useful for quick data checks."
+        },
+        {
+          "name": "4.3 Series Keys Only (No Data)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/data/{{dataflowId}}?detail=serieskeysonly",
+              "host": ["{{baseUrl}}"],
+              "path": ["data", "{{dataflowId}}"],
+              "query": [
+                {
+                  "key": "detail",
+                  "value": "serieskeysonly"
+                }
+              ]
+            },
+            "header": []
+          },
+          "description": "Get only series identifiers without observation data. Fast way to explore dataset structure."
+        }
+      ]
+    },
+    {
+      "name": "5. Data Queries - Filtered",
+      "item": [
+        {
+          "name": "5.1 Filter by Single Dimension",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/data/{{dataflowId}}/A..KILLINJ.",
+              "host": ["{{baseUrl}}"],
+              "path": ["data", "{{dataflowId}}", "A..KILLINJ."]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/vnd.sdmx.data+csv;version=1.0.0"
+              }
+            ]
+          },
+          "description": "Filter by frequency (A=annual) and data type (KILLINJ=incidents). Use dots for unfiltered dimensions."
+        },
+        {
+          "name": "5.2 Filter by Territory (Specific Municipality)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/data/{{dataflowId}}/A.082053.KILLINJ.F",
+              "host": ["{{baseUrl}}"],
+              "path": ["data", "{{dataflowId}}", "A.082053.KILLINJ.F"]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/vnd.sdmx.data+csv;version=1.0.0"
+              }
+            ]
+          },
+          "description": "Road accidents in Palermo (082053), injured (F), annual."
+        },
+        {
+          "name": "5.3 Filter Multiple Territories (OR)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/data/{{dataflowId}}/A.082053+072006.KILLINJ.F",
+              "host": ["{{baseUrl}}"],
+              "path": ["data", "{{dataflowId}}", "A.082053+072006.KILLINJ.F"]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/vnd.sdmx.data+csv;version=1.0.0"
+              }
+            ]
+          },
+          "description": "Multiple territories using + separator. Palermo (082053) OR Bari (072006)."
+        },
+        {
+          "name": "5.4 Wildcard Filter",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/data/{{dataflowId}}/A.*.KILLINJ.F",
+              "host": ["{{baseUrl}}"],
+              "path": ["data", "{{dataflowId}}", "A.*.KILLINJ.F"]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/vnd.sdmx.data+csv;version=1.0.0"
+              }
+            ]
+          },
+          "description": "Use * as wildcard for all values in a dimension."
+        }
+      ]
+    },
+    {
+      "name": "6. Data Queries - Time Range",
+      "item": [
+        {
+          "name": "6.1 Time Range (BEWARE: endPeriod Bug)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/data/{{dataflowId}}/A.082053.KILLINJ.F?startPeriod=2018&endPeriod=2019",
+              "host": ["{{baseUrl}}"],
+              "path": ["data", "{{dataflowId}}", "A.082053.KILLINJ.F"],
+              "query": [
+                {
+                  "key": "startPeriod",
+                  "value": "2018"
+                },
+                {
+                  "key": "endPeriod",
+                  "value": "2019"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/vnd.sdmx.data+csv;version=1.0.0"
+              }
+            ]
+          },
+          "description": "⚠️ WARNING: endPeriod has a bug - adds +1 year. Use endPeriod=N-1 for data up to year N. Alternative: use lastNObservations."
+        },
+        {
+          "name": "6.2 Monthly Data Range",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/data/{{dataflowId}}?startPeriod=2020-01&endPeriod=2020-12",
+              "host": ["{{baseUrl}}"],
+              "path": ["data", "{{dataflowId}}"],
+              "query": [
+                {
+                  "key": "startPeriod",
+                  "value": "2020-01"
+                },
+                {
+                  "key": "endPeriod",
+                  "value": "2020-12"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/vnd.sdmx.data+csv;version=1.0.0"
+              }
+            ]
+          },
+          "description": "Monthly data range (ISO 8601 format)."
+        },
+        {
+          "name": "6.3 Quarterly Data",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/data/{{dataflowId}}?startPeriod=2020-Q1&endPeriod=2020-Q4",
+              "host": ["{{baseUrl}}"],
+              "path": ["data", "{{dataflowId}}"],
+              "query": [
+                {
+                  "key": "startPeriod",
+                  "value": "2020-Q1"
+                },
+                {
+                  "key": "endPeriod",
+                  "value": "2020-Q4"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/vnd.sdmx.data+csv;version=1.0.0"
+              }
+            ]
+          },
+          "description": "Quarterly data range (SDMX format)."
+        }
+      ]
+    },
+    {
+      "name": "7. Data Queries - Output Formats",
+      "item": [
+        {
+          "name": "7.1 CSV Format (Default for Data)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/data/{{dataflowId}}?lastNObservations=5",
+              "host": ["{{baseUrl}}"],
+              "path": ["data", "{{dataflowId}}"],
+              "query": [
+                {
+                  "key": "lastNObservations",
+                  "value": "5"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/vnd.sdmx.data+csv;version=1.0.0"
+              }
+            ]
+          },
+          "description": "CSV format - best for large data downloads and analytics."
+        },
+        {
+          "name": "7.2 JSON Format (Data)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/data/{{dataflowId}}?lastNObservations=5",
+              "host": ["{{baseUrl}}"],
+              "path": ["data", "{{dataflowId}}"],
+              "query": [
+                {
+                  "key": "lastNObservations",
+                  "value": "5"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ]
+          },
+          "description": "JSON format - best for modern applications and API integration."
+        },
+        {
+          "name": "7.3 XML Format (Default)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/data/{{dataflowId}}?lastNObservations=5",
+              "host": ["{{baseUrl}}"],
+              "path": ["data", "{{dataflowId}}"],
+              "query": [
+                {
+                  "key": "lastNObservations",
+                  "value": "5"
+                }
+              ]
+            },
+            "header": []
+          },
+          "description": "XML format - default, compatible with legacy systems."
+        }
+      ]
+    },
+    {
+      "name": "8. Full Data Extraction",
+      "item": [
+        {
+          "name": "8.1 Full Dataset Download (CAUTION)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/data/{{dataflowId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["data", "{{dataflowId}}"]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/vnd.sdmx.data+csv;version=1.0.0"
+              }
+            ]
+          },
+          "description": "⚠️ WARNING: Can return GB of data. Always test with firstNObservations=10 first. Use only when you need the complete dataset."
+        },
+        {
+          "name": "8.2 Filtered Full Download",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/data/{{dataflowId}}/A.082053.KILLINJ.F",
+              "host": ["{{baseUrl}}"],
+              "path": ["data", "{{dataflowId}}", "A.082053.KILLINJ.F"]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/vnd.sdmx.data+csv;version=1.0.0"
+              }
+            ]
+          },
+          "description": "Full download with dimension filters - recommended approach to limit data size."
+        },
+        {
+          "name": "8.3 Paginated Extraction (offset/limit)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/data/{{dataflowId}}?offset=0&limit=1000",
+              "host": ["{{baseUrl}}"],
+              "path": ["data", "{{dataflowId}}"],
+              "query": [
+                {
+                  "key": "offset",
+                  "value": "0"
+                },
+                {
+                  "key": "limit",
+                  "value": "1000"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/vnd.sdmx.data+csv;version=1.0.0"
+              }
+            ]
+          },
+          "description": "Use offset/limit for chunked extraction of large datasets."
+        }
+      ]
+    },
+    {
+      "name": "9. Additional ISTAT Endpoints",
+      "item": [
+        {
+          "name": "9.1 Censimento Agricoltura 2010 - Dataflows",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://sdmx.istat.it/WS_CENSAGR/rest/dataflow/IT1",
+              "host": ["http", "sdmx.istat.it"],
+              "path": ["WS_CENSAGR", "rest", "dataflow", "IT1"]
+            }
+          },
+          "description": "Agricultural census 2010 - list of available datasets."
+        },
+        {
+          "name": "9.2 Censimento Popolazione 2011 - Dataflows",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://sdmx.istat.it/WS_CENSPOP/rest/dataflow/IT1",
+              "host": ["http", "sdmx.istat.it"],
+              "path": ["WS_CENSPOP", "rest", "dataflow", "IT1"]
+            }
+          },
+          "description": "Population census 2011 - list of available datasets."
+        },
+        {
+          "name": "9.3 Censimento Industria 2011 - Dataflows",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://sdmx.istat.it/WS_CIS/rest/dataflow/IT1",
+              "host": ["http", "sdmx.istat.it"],
+              "path": ["WS_CIS", "rest", "dataflow", "IT1"]
+            }
+          },
+          "description": "Industry and services census 2011 - list of available datasets."
+        }
+      ]
+    },
+    {
+      "name": "10. Advanced Queries",
+      "item": [
+        {
+          "name": "10.1 Detail Level - Data Only",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/data/{{dataflowId}}?detail=dataonly",
+              "host": ["{{baseUrl}}"],
+              "path": ["data", "{{dataflowId}}"],
+              "query": [
+                {
+                  "key": "detail",
+                  "value": "dataonly"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/vnd.sdmx.data+csv;version=1.0.0"
+              }
+            ]
+          },
+          "description": "Return only observations without attributes."
+        },
+        {
+          "name": "10.2 Include History (Previous Versions)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/data/{{dataflowId}}?includeHistory=true&lastNObservations=5",
+              "host": ["{{baseUrl}}"],
+              "path": ["data", "{{dataflowId}}"],
+              "query": [
+                {
+                  "key": "includeHistory",
+                  "value": "true"
+                },
+                {
+                  "key": "lastNObservations",
+                  "value": "5"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/vnd.sdmx.data+csv;version=1.0.0"
+              }
+            ]
+          },
+          "description": "Include historical revisions of data (past versions)."
+        },
+        {
+          "name": "10.3 Dimension At Observation (Cross-Sectional)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/data/{{dataflowId}}?dimensionAtObservation=REF_AREA&lastNObservations=1",
+              "host": ["{{baseUrl}}"],
+              "path": ["data", "{{dataflowId}}"],
+              "query": [
+                {
+                  "key": "dimensionAtObservation",
+                  "value": "REF_AREA"
+                },
+                {
+                  "key": "lastNObservations",
+                  "value": "1"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ]
+          },
+          "description": "Return data with a different dimension at observation level (cross-sectional view)."
+        },
+        {
+          "name": "10.4 Component Filter (c parameter)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/data/{{dataflowId}}?c[FREQ]=A&c[TIME_PERIOD]=ge:2020",
+              "host": ["{{baseUrl}}"],
+              "path": ["data", "{{dataflowId}}"],
+              "query": [
+                {
+                  "key": "c[FREQ]",
+                  "value": "A"
+                },
+                {
+                  "key": "c[TIME_PERIOD]",
+                  "value": "ge:2020"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/vnd.sdmx.data+csv;version=1.0.0"
+              }
+            ]
+          },
+          "description": "Alternative filter syntax using c parameter with operators (eq, ne, lt, le, gt, ge, co, nc, sw, ew)."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+    "header": {
+        "id": "IREF005299",
+        "prepared": "2026-04-02T10:48:12Z",
+        "test": true,
+        "sender": {
+            "id": "SOME_NSI",
+            "name": "unknown"
+        }
+    },
+    "dataSets": [
+        {
+            "action": "Information",
+            "series": {}
+        }
+    ],
+    "structure": {
+        "name": "Holiday trips for pleasure and destination (v.p. from 2013)",
+        "description": "",
+        "dimensions": {
+            "dataset": [],
+            "series": [
+                {
+                    "id": "FREQ",
+                    "name": "Frequency",
+                    "keyPosition": 0,
+                    "role": "FREQ",
+                    "values": [
+                        {
+                            "id": "A",
+                            "name": "annual"
+                        }
+                    ]
+                },
+                {
+                    "id": "REF_AREA",
+                    "name": "Territory",
+                    "keyPosition": 1,
+                    "role": "REF_AREA",
+                    "values": [
+                        {
+                            "id": "IT",
+                            "name": "Italy"
+                        }
+                    ]
+                },
+                {
+                    "id": "DATA_TYPE",
+                    "name": "Indicator",
+                    "keyPosition": 2,
+                    "role": "DATA_TYPE",
+                    "values": [
+                        {
+                            "id": "HL_PLEAS_PERC",
+                            "name": "holiday trips for pleasure/leisure - percentage values"
+                        }
+                    ]
+                },
+                {
+                    "id": "TYPE_TRIP",
+                    "name": "Type of trip",
+                    "keyPosition": 3,
+                    "role": "TYPE_TRIP",
+                    "values": [
+                        {
+                            "id": "HOL",
+                            "name": "holiday trip"
+                        }
+                    ]
+                },
+                {
+                    "id": "DESTINATION",
+                    "name": "Destination",
+                    "keyPosition": 4,
+                    "role": "DESTINATION",
+                    "values": [
+                        {
+                            "id": "IT",
+                            "name": "Italy"
+                        },
+                        {
+                            "id": "TOTAL",
+                            "name": "Total"
+                        },
+                        {
+                            "id": "WRL_X_ITA",
+                            "name": "Foreign countries"
+                        }
+                    ]
+                },
+                {
+                    "id": "MAIN_PURPOSE_TRIP",
+                    "name": "Main purpose of trip",
+                    "keyPosition": 5,
+                    "role": "MAIN_PURPOSE_TRIP",
+                    "values": [
+                        {
+                            "id": "PLEAS",
+                            "name": "pleasure, leisure"
+                        }
+                    ]
+                },
+                {
+                    "id": "TYPE_DESTINATION",
+                    "name": "Type of destination",
+                    "keyPosition": 6,
+                    "role": "TYPE_DESTINATION",
+                    "values": [
+                        {
+                            "id": "CITY",
+                            "name": "city"
+                        },
+                        {
+                            "id": "CNT_LK_RIV",
+                            "name": "country, lakes, rivers"
+                        },
+                        {
+                            "id": "MNT_HILL",
+                            "name": "mountain, hills, highlands"
+                        },
+                        {
+                            "id": "OT_TYPE",
+                            "name": "other type"
+                        },
+                        {
+                            "id": "SEA_CRU",
+                            "name": "seaside, cruise"
+                        }
+                    ]
+                }
+            ],
+            "observation": [
+                {
+                    "id": "TIME_PERIOD",
+                    "name": "Time",
+                    "keyPosition": 7,
+                    "role": "TIME_PERIOD",
+                    "values": []
+                }
+            ]
+        },
+        "attributes": {
+            "dataSet": [
+                {
+                    "id": "NOTE_DS",
+                    "name": "Dataset note",
+                    "role": "NOTE_DS",
+                    "values": []
+                }
+            ],
+            "series": [
+                {
+                    "id": "NOTE_REF_AREA",
+                    "name": "Territory",
+                    "role": "NOTE_REF_AREA",
+                    "values": []
+                },
+                {
+                    "id": "NOTE_DATA_TYPE",
+                    "name": "Indicator",
+                    "role": "NOTE_DATA_TYPE",
+                    "values": []
+                },
+                {
+                    "id": "NOTE_TYPE_TRIP",
+                    "name": "Type of trip",
+                    "role": "NOTE_TYPE_TRIP",
+                    "values": []
+                },
+                {
+                    "id": "NOTE_DESTINATION",
+                    "name": "Destination",
+                    "role": "NOTE_DESTINATION",
+                    "values": []
+                },
+                {
+                    "id": "NOTE_MAIN_PURPOSE_TRIP",
+                    "name": "Main purpose of trip",
+                    "role": "NOTE_MAIN_PURPOSE_TRIP",
+                    "values": []
+                },
+                {
+                    "id": "NOTE_TYPE_DESTINATION",
+                    "name": "Type of destination",
+                    "role": "NOTE_TYPE_DESTINATION",
+                    "values": []
+                },
+                {
+                    "id": "BASE_PER",
+                    "name": "Base year",
+                    "role": "BASE_PER",
+                    "values": []
+                },
+                {
+                    "id": "UNIT_MEAS",
+                    "name": "Measure unit",
+                    "role": "UNIT_MEAS",
+                    "values": []
+                },
+                {
+                    "id": "UNIT_MULT",
+                    "name": "Multiplication unit",
+                    "role": "UNIT_MULT",
+                    "values": []
+                }
+            ],
+            "observation": [
+                {
+                    "id": "NOTE_TIME_PERIOD",
+                    "name": "Time",
+                    "role": "NOTE_TIME_PERIOD",
+                    "values": []
+                },
+                {
+                    "id": "OBS_STATUS",
+                    "name": "Observation status",
+                    "role": "OBS_STATUS",
+                    "values": []
+                }
+            ]
+        },
+        "annotations": []
+    }
+}

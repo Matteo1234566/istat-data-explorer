@@ -1,0 +1,8 @@
+{
+  "description": "ISTAT SDMX datasets index. Populate by running the workflow or querying /dataflow/IT1 endpoint.",
+  "version": "1.0.0",
+  "lastUpdated": null,
+  "totalDatasets": null,
+  "source": "https://esploradati.istat.it/SDMXWS/rest/dataflow/IT1",
+  "datasets": []
+}
